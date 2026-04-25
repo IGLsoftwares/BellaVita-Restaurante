@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ristorante Bella Vita - Autêntica culinária italiana em Manaus. Reservas, cardápio online, pedidos e muito mais.">
+    <title>Bella Vita restaurante • Manaus</title>
+    <!-- Tailwind CSS CDN (última versão) - máximo potencial visual sem arquivos externos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #ce2b38;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-configured {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: #ce2b38;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .menu-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 25px 25px 0 -10px rgb(206 43 56);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -2px;
+            left: 0;
+            background-color: #ce2b38;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+        
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .cart-sidebar {
+            animation: slideIn 0.4s ease forwards;
+        }
+        
+        .flag-strip {
+            background: linear-gradient(to right, #009246 33.33%, #fff 33.33%, #fff 66.66%, #ce2b38 66.66%);
+        }
+    </style>
+</head>
+<body class="tailwind-configured">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-[#ce2b38] text-white flex items-center justify-center rounded-2xl text-3xl shadow-inner">🍝</div>
+                <div>
+                    <h1 class="heading-font text-3xl tracking-tighter text-[#ce2b38]">Bella Vita</h1>
+                    <p class="text-xs font-medium -mt-1 text-emerald-700">Restaurante Italiano • Manaus</p>
+                </div>
+                <div class="flag-strip w-8 h-5 rounded-sm ml-2 shadow"></div>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-9 text-lg font-medium">
+                <a onclick="navigateToSection('home')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Início</a>
+                <a onclick="navigateToSection('cardapio')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Cardápio</a>
+                <a onclick="navigateToSection('sobre')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Sobre</a>
+                <a onclick="navigateToSection('pedidos')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Peça Online</a>
+                <a onclick="navigateToSection('reservas')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Reservas</a>
+                <a onclick="navigateToSection('contato')" class="nav-link cursor-pointer text-gray-800 hover:text-[#ce2b38]">Contato</a>
+            </div>
+
+            <!-- Right side actions -->
+            <div class="flex items-center gap-4">
+                <!-- Cart -->
+                <button onclick="toggleCart()" class="flex items-center gap-2 bg-white hover:bg-gray-100 border border-gray-200 px-5 py-2.5 rounded-3xl text-lg font-medium relative">
+                    🛒
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-[#ce2b38] text-white text-xs font-bold w-6 h-6 rounded-2xl flex items-center justify-center">0</span>
+                    <span class="hidden md:inline">Meu Pedido</span>
+                </button>
+
+                <!-- WhatsApp floating in navbar -->
+                <a href="https://wa.me/5592999999999?text=Ol%C3%A1%20Bella%20Vita%2C%20quero%20fazer%20um%20pedido%20ou%20reserva!" 
+                   target="_blank"
+                   class="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-3 rounded-3xl font-medium text-sm md:text-base shadow-lg">
+                    <span class="text-xl">💬</span>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </a>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 flex items-center justify-center text-3xl">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-6 py-6">
+            <div class="flex flex-col gap-6 text-xl font-medium">
+                <a onclick="navigateToSection('home');toggleMobileMenu()" class="py-2">🏠 Início</a>
+                <a onclick="navigateToSection('cardapio');toggleMobileMenu()" class="py-2">📜 Cardápio</a>
+                <a onclick="navigateToSection('sobre');toggleMobileMenu()" class="py-2">👨‍🍳 Sobre nós</a>
+                <a onclick="navigateToSection('pedidos');toggleMobileMenu()" class="py-2">🛒 Peça Online</a>
+                <a onclick="navigateToSection('reservas');toggleMobileMenu()" class="py-2">📅 Reservas</a>
+                <a onclick="navigateToSection('contato');toggleMobileMenu()" class="py-2">📍 Contato</a>
+                
+                <div class="pt-6 border-t flex justify-center">
+                    <a href="https://wa.me/5592999999999?text=Ol%C3%A1%20Bella%20Vita!" 
+                       target="_blank"
+                       class="w-full text-center bg-emerald-600 text-white py-4 rounded-3xl font-bold flex items-center justify-center gap-3">
+                        <span class="text-3xl">📲</span> FALAR NO WHATSAPP AGORA
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-bg h-screen flex items-center text-white">
+        <div class="max-w-7xl mx-auto px-6 pt-20">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-3 bg-white/20 backdrop-blur-md text-white text-sm font-medium px-6 py-3 rounded-3xl mb-8 border border-white/30">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-400"></span>
+                    </span>
+                    ABERTO HOJE • 11h às 23h
+                </div>
+                
+                <h1 class="heading-font text-7xl md:text-8xl leading-none font-bold mb-4">
+                    BENVENUTO ALLA<br>BELLA VITA
+                </h1>
+                <p class="text-3xl md:text-4xl font-light mb-8 text-white/90">
+                    O sabor da Itália autêntica<br>no coração de Manaus
+                </p>
+                <p class="text-xl max-w-md mb-10 text-white/80">
+                    Chef Diogo traz as receitas da Nonna direto da Toscana para a sua mesa. 
+                    Massas frescas, vinhos selecionados e amor em cada prato.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="navigateToSection('cardapio')" 
+                            class="bg-[#ce2b38] hover:bg-red-700 text-white text-2xl font-medium px-10 py-6 rounded-3xl flex items-center gap-4 shadow-2xl">
+                        <span>VER O CARDÁPIO</span>
+                        <span class="text-4xl"></span>
+                    </button>
+                    
+                    <button onclick="navigateToSection('reservas')" 
+                            class="border-2 border-white hover:bg-white hover:text-gray-900 text-white text-2xl font-medium px-10 py-6 rounded-3xl flex items-center gap-4">
+                        RESERVAR MESA
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-8 text-sm">
+                    <div class="flex -space-x-6">
+                        <div class="w-9 h-9 bg-white rounded-2xl flex items-center justify-center text-xl shadow">⭐</div>
+                        <div class="w-9 h-9 bg-white rounded-2xl flex items-center justify-center text-xl shadow">⭐</div>
+                        <div class="w-9 h-9 bg-white rounded-2xl flex items-center justify-center text-xl shadow">⭐</div>
+                    </div>
+                    <div>
+                        <p class="font-medium">4.98/5 • Mais de 1.247 avaliações</p>
+                        <p class="text-black/70 text-sm">“Melhor restaurante italiano do Norte do Brasil”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating badge -->
+        <div class="absolute bottom-12 right-12 hidden lg:flex flex-col items-end bg-white text-[#ce2b38] rounded-3xl px-6 py-4 shadow-2xl">
+            <div class="text-sm font-bold">CHEF DIOGO</div>
+            <div class="text-2xl font-medium heading-font">“A comida é a minha forma de amar”</div>
+        </div>
+    </section>
+
+    <!-- SOBRE NÓS -->
+    <section id="sobre" class="py-24 bg-[#f8f1e3]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <div class="sticky top-8">
+                        <span class="px-5 py-2 bg-[#ce2b38] text-white text-sm font-bold rounded-3xl">Nossa história</span>
+                        <h2 class="heading-font text-6xl leading-none mt-6 mb-8">Da Toscana para Manaus com muito amor</h2>
+                        <p class="text-xl text-gray-600 mb-8">
+                            Fundado pelo Chef Gustavo em 2023, o Bella Vita nasceu da paixão pela culinária da nonna e do desejo de trazer o verdadeiro sabor italiano para a Amazônia.
+                        </p>
+                        <div class="flex items-center gap-4 text-emerald-700 font-medium">
+                            <div class="flex-1 h-px bg-emerald-200"></div>
+                            <span>100% ingredientes frescos</span>
+                            <div class="flex-1 h-px bg-emerald-200"></div>
+                        </div>
+                        <div class="mt-12 grid grid-cols-3 gap-8 text-center">
+                            <div>
+                                <div class="text-5xl font-bold text-[#ce2b38]">12</div>
+                                <div class="text-sm uppercase tracking-widest">Anos de experiência do Chef</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-bold text-[#ce2b38]">87</div>
+                                <div class="text-sm uppercase tracking-widest">Receitas da família</div>
+                            </div>
+                            <div>
+                                <div class="text-5xl font-bold text-[#ce2b38]">14k</div>
+                                <div class="text-sm uppercase tracking-widest">Pratos servidos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7">
+                    <div class="bg-white rounded-3xl p-10 shadow-xl">
+                        <div class="flex gap-6 flex-col md:flex-row">
+                            <img src="https://picsum.photos/id/1005/800/800" alt="Chef Gustavo" 
+                                 class="w-full md:w-1/2 rounded-3xl object-cover aspect-square">
+                            <div class="flex-1">
+                                <h3 class="text-3xl heading-font mb-6">Chef Gustavo</h3>
+                                <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                                    “Minha avó me ensinou que a cozinha é o coração da casa. 
+                                    Aqui no Bella Vita, cada massa é feita na hora, cada molho é cozido com amor e cada cliente é tratado como família.”
+                                </p>
+                                <div class="space-y-6">
+                                    <div class="flex gap-6">
+                                        <div class="text-4xl">🇮🇹</div>
+                                        <div>
+                                            <strong>Formado na Scuola di Cucina di Firenze</strong><br>
+                                            <span class="text-sm text-gray-500">Especialista em massas frescas e vinhos toscanos</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-6">
+                                        <div class="text-4xl">🌿</div>
+                                        <div>
+                                            <strong>Ingredientes vindos diretamente da Itália</strong><br>
+                                            <span class="text-sm text-gray-500">Azeite DOP, queijos importados, vinhos DOCG e ervas frescas da horta própria</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section id="cardapio" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-[#ce2b38] uppercase tracking-[3px] font-bold">Cardápio</span>
+                <h2 class="heading-font text-6xl mt-3">Nossas especialidades</h2>
+                <p class="mt-4 text-xl text-gray-500">Massas frescas • Carnes nobres • Vinhos selecionados</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center mb-12 border-b">
+                <div onclick="switchMenuTab(0)" id="tab-0"
+                     class="tab-button px-10 py-4 font-semibold text-xl cursor-pointer border-b-4 border-transparent hover:text-[#ce2b38] active">ANTIPASTI</div>
+                <div onclick="switchMenuTab(1)" id="tab-1"
+                     class="tab-button px-10 py-4 font-semibold text-xl cursor-pointer border-b-4 border-transparent hover:text-[#ce2b38]">PRIMI</div>
+                <div onclick="switchMenuTab(2)" id="tab-2"
+                     class="tab-button px-10 py-4 font-semibold text-xl cursor-pointer border-b-4 border-transparent hover:text-[#ce2b38]">SECONDI</div>
+                <div onclick="switchMenuTab(3)" id="tab-3"
+                     class="tab-button px-10 py-4 font-semibold text-xl cursor-pointer border-b-4 border-transparent hover:text-[#ce2b38]">DESSERTS</div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- PEÇA ONLINE / CARRINHO INTEGRADO -->
+    <section id="pedidos" class="py-24 bg-[#f8f1e3]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row gap-16">
+                <div class="flex-1">
+                    <h2 class="heading-font text-6xl mb-6">Peça agora e receba em casa</h2>
+                    <p class="text-2xl text-gray-600">Entrega rápida em Manaus • 30-45 minutos</p>
+                    <div class="mt-8 bg-white rounded-3xl p-8 shadow">
+                        <div class="flex justify-between mb-6">
+                            <div class="font-semibold text-xl">Entrega hoje</div>
+                            <div class="text-emerald-600 font-bold">R$ 12,90 • Grátis acima de R$ 120</div>
+                        </div>
+                        <button onclick="toggleCart()" 
+                                class="w-full py-6 bg-[#ce2b38] text-white rounded-3xl text-2xl font-medium flex items-center justify-center gap-4">
+                            🛒 VER MEU PEDIDO COMPLETO
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1">
+                    <h3 class="text-3xl font-medium mb-8">Pratos mais pedidos da semana</h3>
+                    <div id="top-dishes" class="space-y-6">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas" class="py-24 bg-white">
+        <div class="max-w-2xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="px-6 py-3 bg-emerald-100 text-emerald-700 rounded-3xl font-bold text-sm">FAÇA SUA RESERVA</span>
+                <h2 class="heading-font text-6xl mt-6">Garanta sua mesa</h2>
+            </div>
+            
+            <form id="reservation-form" onsubmit="handleReservation(event)" class="space-y-8 bg-[#f8f1e3] p-10 rounded-3xl">
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Seu nome</label>
+                        <input id="nome" type="text" required 
+                               class="w-full px-6 py-5 rounded-3xl border focus:outline-none focus:border-[#ce2b38]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Telefone</label>
+                        <input id="telefone" type="tel" required placeholder="(92) 9XXXX-XXXX"
+                               class="w-full px-6 py-5 rounded-3xl border focus:outline-none focus:border-[#ce2b38]">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Data</label>
+                        <input id="data" type="date" required class="w-full px-6 py-5 rounded-3xl border focus:outline-none focus:border-[#ce2b38]">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Horário</label>
+                        <select id="hora" required class="w-full px-6 py-5 rounded-3xl border focus:outline-none focus:border-[#ce2b38]">
+                            <option value="">Escolha</option>
+                            <option>12:00</option><option>12:30</option><option>13:00</option>
+                            <option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Quantas pessoas?</label>
+                    <div class="flex gap-4">
+                        <button type="button" onclick="setPeople(2)" class="flex-1 py-5 border rounded-3xl text-xl font-medium">2</button>
+                        <button type="button" onclick="setPeople(4)" class="flex-1 py-5 border rounded-3xl text-xl font-medium">4</button>
+                        <button type="button" onclick="setPeople(6)" class="flex-1 py-5 border rounded-3xl text-xl font-medium">6</button>
+                        <button type="button" onclick="setPeople(8)" class="flex-1 py-5 border rounded-3xl text-xl font-medium">8+</button>
+                    </div>
+                    <input id="pessoas" type="hidden" value="2">
+                </div>
+                
+                <button type="submit"
+                        class="w-full bg-[#ce2b38] hover:bg-red-700 text-white py-7 text-2xl font-medium rounded-3xl flex items-center justify-center gap-3">
+                    <span>CONFIRMAR RESERVA</span> 
+                    <span class="text-4xl">🍷</span>
+                </button>
+                
+                <p class="text-center text-sm text-gray-500">Em até 10 minutos confirmaremos sua reserva via WhatsApp</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-20 bg-gradient-to-b from-[#ce2b38] to-[#009246] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center heading-font text-5xl mb-16">O que nossos clientes dizem</h2>
+            
+            <div id="testimonials-container" class="grid md:grid-cols-3 gap-8">
+                <!-- JS populated -->
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="heading-font text-center text-6xl mb-16">Momentos na Bella Vita</h2>
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- JS populated with clickable images -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO + MAPA -->
+    <section id="contato" class="py-24 bg-[#f8f1e3]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="heading-font text-6xl mb-8">Venha nos visitar</h2>
+                <div class="space-y-8">
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">📍</div>
+                        <div>
+                            <p class="font-semibold text-2xl">Av. Djalma Batista, 1234 • Sala 02</p>
+                            <p class="text-gray-600">Shopping Millennium • Manaus, AM</p>
+                            <p class="text-sm mt-2">Segunda a Domingo • 11h às 23h</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">📞</div>
+                        <div>
+                            <a href="tel:+5592999999999" class="font-semibold text-2xl">(92) 99999-9999</a>
+                            <p class="text-emerald-600 text-sm">Ligue ou mande WhatsApp</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-6">
+                        <div class="text-5xl">📧</div>
+                        <div>
+                            <p class="font-semibold text-2xl">contato@bellavita.com.br</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fake Google Maps -->
+                <div class="mt-12 bg-white rounded-3xl overflow-hidden border-4 border-white shadow-2xl">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1591.0000000000002!2d-60.00000000000001!3d-3.100000000000000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zM8KwMDYnMDAuMCJTIDYwwrAwMCcwMC4wIlc!5e0!3m2!1spt-BR!2sbr!4v1710000000000" 
+                            width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-3xl p-10 shadow-xl">
+                <h3 class="text-3xl heading-font mb-8">Mande uma mensagem</h3>
+                <form id="contact-form" onsubmit="handleContact(event)" class="space-y-6">
+                    <input id="contact-name" type="text" placeholder="Seu nome" required class="w-full rounded-3xl px-8 py-6 border">
+                    <input id="contact-email" type="email" placeholder="Seu e-mail" required class="w-full rounded-3xl px-8 py-6 border">
+                    <textarea id="contact-msg" rows="5" placeholder="Escreva sua mensagem..." required class="w-full rounded-3xl px-8 py-6 border"></textarea>
+                    <button type="submit" class="w-full py-7 text-xl font-medium bg-[#009246] text-white rounded-3xl">ENVIAR MENSAGEM</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#111] text-white py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-12 gap-y-12">
+            <div class="md:col-span-4">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="text-5xl"></div>
+                    <div class="heading-font text-4xl">Bella Vita</div>
+                </div>
+                <p class="text-gray-400 max-w-xs">Autêntica Itália em Manaus desde 2023. Feito com amor pelo Chef Gustavo.</p>
+                <div class="flex gap-6 mt-8">
+                    <a href="#" class="text-3xl">📸</a>
+                    <a href="#" class="text-3xl">𝕏</a>
+                    <a href="https://wa.me/5592999999999" class="text-3xl">💬</a>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2">
+                <div class="uppercase text-xs tracking-widest text-gray-400 mb-6">Navegação</div>
+                <ul class="space-y-4 text-gray-300">
+                    <li><a onclick="navigateToSection('home')" class="hover:text-white">Início</a></li>
+                    <li><a onclick="navigateToSection('cardapio')" class="hover:text-white">Cardápio</a></li>
+                    <li><a onclick="navigateToSection('reservas')" class="hover:text-white">Reservas</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:col-span-3">
+                <div class="uppercase text-xs tracking-widest text-gray-400 mb-6">Horário</div>
+                <p class="text-gray-400">Segunda a Domingo<br>11h00 — 23h00</p>
+                <div class="mt-8 text-xs bg-white/10 px-5 py-4 rounded-2xl">
+                    Última reserva: 21h30<br>
+                    <span class="text-emerald-400">Cozinha fecha às 22h30</span>
+                </div>
+            </div>
+            
+            <div class="md:col-span-3 text-right md:text-left">
+                <div class="text-4xl font-light">R$ 12,90</div>
+                <p class="uppercase text-xs tracking-widest">Taxa de entrega</p>
+                <p class="text-sm text-gray-400 mt-6">© 2026 Bella Vita Ristorante • Todos os direitos reservados</p>
+                <p class="text-xs text-gray-500 mt-1">Feito com ❤️ e muito molho de tomate</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MENU MODAL -->
+    <div id="dish-modal" onclick="if(event.target.id === 'dish-modal')hideModal()" 
+         class="hidden fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="modal bg-white max-w-lg w-full mx-4 rounded-3xl overflow-hidden">
+            <div id="modal-content" class="p-8">
+                <!-- JS injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div onclick="if(event.target.id === 'cart-backdrop')toggleCart()" 
+         id="cart-backdrop" class="hidden fixed inset-0 bg-black/60 z-[11000]"></div>
+    <div id="cart-sidebar" 
+         class="cart-sidebar hidden fixed top-0 bottom-0 right-0 w-full max-w-md bg-white shadow-2xl translate-x-full z-[12000] flex flex-col">
+        <div class="px-8 py-6 border-b flex justify-between items-center">
+            <h3 class="text-3xl heading-font">Seu pedido</h3>
+            <button onclick="toggleCart()" class="text-4xl">✕</button>
+        </div>
+        
+        <div id="cart-items" class="flex-1 px-8 py-6 overflow-auto space-y-6">
+            <!-- JS populated -->
+        </div>
+        
+        <div class="p-8 border-t">
+            <div class="flex justify-between text-2xl mb-2">
+                <span>Total</span>
+                <span id="cart-total" class="font-semibold">R$ 0,00</span>
+            </div>
+            <button onclick="checkout()" 
+                    class="mt-4 w-full py-8 text-2xl bg-[#ce2b38] text-white rounded-3xl font-medium">
+                FINALIZAR PEDIDO • PAGAR AGORA
+            </button>
+            <p class="text-center text-xs text-gray-500 mt-6">Pagamento via Pix, cartão ou dinheiro na entrega</p>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="success-modal" onclick="if(event.target.id === 'success-modal')hideSuccessModal()" 
+         class="hidden fixed inset-0 bg-black/70 z-[13000] flex items-center justify-center">
+        <div class="modal bg-white rounded-3xl max-w-sm w-full mx-4 p-10 text-center">
+            <div class="text-8xl mb-6">🎉</div>
+            <h3 id="success-title" class="text-4xl font-medium heading-font mb-3"></h3>
+            <p id="success-text" class="text-lg text-gray-600 mb-10"></p>
+            <button onclick="hideSuccessModal()" 
+                    class="w-full py-6 bg-emerald-600 text-white text-xl rounded-3xl">FEITO! VOLTA À PÁGINA</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * CONFIGURAÇÃO TAILWIND + MÁXIMO POTENCIAL
+         */
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                colors: {
+                                    primary: '#ce2b38',
+                                    italianGreen: '#009246'
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme(userConfig = {}) {
+                    return this.defaultTheme(userConfig)
+                },
+                defaultTheme(userConfig = {}) {
+                    return {
+                        ...this.config(userConfig),
+                    }
+                }
+            }
+        }
+        
+        /**
+         * DADOS DO CARDÁPIO
+         */
+        const menuData = {
+            antipasti: [
+                {
+                    id: 1,
+                    nome: "Insalata Caprese",
+                    descricao: "Tomates italianos, muçarela de búfala, manjericão fresco, azeite DOP",
+                    preco: 42,
+                    img: "https://picsum.photos/id/292/800/600"
+                },
+                {
+                    id: 2,
+                    nome: "Bruschetta Classica",
+                    descricao: "Pão ciabatta, tomate, alho, manjericão e azeite extra virgem",
+                    preco: 35,
+                    img: "https://picsum.photos/id/133/800/600"
+                },
+                {
+                    id: 3,
+                    nome: "Calamari Fritti",
+                    descricao: "Anéis de lula empanados, molho marinara caseiro",
+                    preco: 48,
+                    img: "https://picsum.photos/id/201/800/600"
+                }
+            ],
+            primi: [
+                {
+                    id: 4,
+                    nome: "Spaghetti Carbonara",
+                    descricao: "Massa fresca, guanciale, pecorino romano, gema de ovo",
+                    preco: 58,
+                    img: "https://picsum.photos/id/1005/800/600"
+                },
+                {
+                    id: 5,
+                    nome: "Lasagna alla Bolognese",
+                    descricao: "Camadas de massa, ragu de carne 8h, béchamel e parmesão",
+                    preco: 65,
+                    img: "https://picsum.photos/id/251/800/600"
+                },
+                {
+                    id: 6,
+                    nome: "Fettuccine Alfredo com Camarão",
+                    descricao: "Massa fresca, molho cremoso de parmesão e camarão grelhado",
+                    preco: 72,
+                    img: "https://picsum.photos/id/160/800/600"
+                }
+            ],
+            secondi: [
+                {
+                    id: 7,
+                    nome: "Osso Buco alla Milanese",
+                    descricao: "Canela de vitelo, risoto de açafrão, gremolata",
+                    preco: 89,
+                    img: "https://picsum.photos/id/312/800/600"
+                },
+                {
+                    id: 8,
+                    nome: "Pollo alla Parmigiana",
+                    descricao: "Filé de frango empanado, molho pomodoro, muçarela derretida",
+                    preco: 62,
+                    img: "https://picsum.photos/id/401/800/600"
+                },
+                {
+                    id: 9,
+                    nome: "Salmone Grigliato",
+                    descricao: "Salmão fresco, ervas toscanas, limão siciliano e aspargos",
+                    preco: 78,
+                    img: "https://picsum.photos/id/292/800/600"
+                }
+            ],
+            desserts: [
+                {
+                    id: 10,
+                    nome: "Tiramisù Classico",
+                    descricao: "Café, mascarpone, cacau belga e ladyfingers",
+                    preco: 32,
+                    img: "https://picsum.photos/id/133/800/600"
+                },
+                {
+                    id: 11,
+                    nome: "Panna Cotta de Baunilha",
+                    descricao: "Com calda de frutas vermelhas e hortelã",
+                    preco: 30,
+                    img: "https://picsum.photos/id/201/800/600"
+                },
+                {
+                    id: 12,
+                    nome: "Cannoli Siciliani",
+                    descricao: "Dois cannoli recheados com ricota doce e pistache",
+                    preco: 35,
+                    img: "https://picsum.photos/id/160/800/600"
+                }
+            ]
+        }
+
+        /**
+         * CARRINHO GLOBAL
+         */
+        let cart = []
+
+        /**
+         * TESTIMONIALS
+         */
+        const testimonials = [
+            {
+                nome: "Mariana Costa",
+                texto: "A carbonara mais perfeita que já comi na vida. O Chef Gustavo é um gênio!",
+                estrelas: 5,
+                foto: "https://picsum.photos/id/64/120/120"
+            },
+            {
+                nome: "João Mendes",
+                texto: "Lasagna divina! Ambiente acolhedor, atendimento impecável e vinhos incríveis.",
+                estrelas: 5,
+                foto: "https://picsum.photos/id/1009/120/120"
+            },
+            {
+                nome: "Letícia Ramos",
+                texto: "Tiramisù que derrete na boca. Minha família inteira amou. Voltamos toda semana!",
+                estrelas: 5,
+                foto: "https://picsum.photos/id/1011/120/120"
+            }
+        ]
+
+        /**
+         * GALERIA
+         */
+        const galleryImages = [
+            { url: "https://picsum.photos/id/1005/800/600", alt: "Massa fresca" },
+            { url: "https://picsum.photos/id/133/800/600", alt: "Prato de entrada" },
+            { url: "https://picsum.photos/id/201/800/600", alt: "Interior do restaurante" },
+            { url: "https://picsum.photos/id/251/800/600", alt: "Vinho e mesa" },
+            { url: "https://picsum.photos/id/292/800/600", alt: "Chef trabalhando" },
+            { url: "https://picsum.photos/id/312/800/600", alt: "Sobremesa" },
+            { url: "https://picsum.photos/id/401/800/600", alt: "Jantar à luz de velas" },
+            { url: "https://picsum.photos/id/160/800/600", alt: "Vista do Rio Negro" }
+        ]
+
+        /**
+         * RENDERIZA O CARDÁPIO
+         */
+        function renderMenu(category) {
+            const grid = document.getElementById('menu-grid')
+            grid.innerHTML = ''
+            
+            menuData[category].forEach(dish => {
+                const card = document.createElement('div')
+                card.className = `menu-card bg-white rounded-3xl overflow-hidden shadow-xl cursor-pointer`
+                card.innerHTML = `
+                    <img src="${dish.img}" alt="${dish.nome}" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="font-semibold text-2xl">${dish.nome}</h3>
+                            <span class="text-[#ce2b38] font-bold text-xl">R$ ${dish.preco}</span>
+                        </div>
+                        <p class="text-gray-600 mt-3 line-clamp-2">${dish.descricao}</p>
+                        
+                        <div class="flex justify-between mt-6">
+                            <button onclick="showDishModal(${dish.id}, '${category}'); event.stopImmediatePropagation()" 
+                                    class="text-sm uppercase font-medium px-5 py-3 border border-gray-300 rounded-3xl hover:border-[#ce2b38]">
+                                Ver detalhes
+                            </button>
+                            <button onclick="addToCart(${dish.id}, '${dish.nome}', ${dish.preco}, '${category}'); event.stopImmediatePropagation()" 
+                                    class="bg-[#ce2b38] text-white px-8 py-3 rounded-3xl text-sm font-bold flex items-center gap-2">
+                                + PEDIR
+                            </button>
+                        </div>
+                    </div>
+                `
+                grid.appendChild(card)
+            })
+            
+            // Se não tiver itens, mostra mensagem
+            if (menuData[category].length === 0) {
+                grid.innerHTML = `<p class="text-center col-span-full py-12 text-gray-400">Em breve mais delícias...</p>`
+            }
+        }
+
+        /**
+         * TROCAR ABA DO CARDÁPIO
+         */
+        function switchMenuTab(tabIndex) {
+            // Remove active de todas
+            document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('border-[#ce2b38]', 'active'))
+            // Ativa a clicada
+            document.getElementById(`tab-${tabIndex}`).classList.add('border-[#ce2b38]', 'active')
+            
+            const categories = ['antipasti', 'primi', 'secondi', 'desserts']
+            renderMenu(categories[tabIndex])
+        }
+
+        /**
+         * MOSTRAR MODAL DO PRATO
+         */
+        function showDishModal(id, category) {
+            const allDishes = Object.values(menuData).flat()
+            const dish = allDishes.find(d => d.id === id)
+            if (!dish) return
+            
+            const modalContent = document.getElementById('modal-content')
+            modalContent.innerHTML = `
+                <div class="flex justify-end mb-4"><button onclick="hideModal()" class="text-4xl leading-none">×</button></div>
+                <img src="${dish.img}" class="w-full rounded-3xl mb-6" alt="${dish.nome}">
+                <h2 class="text-4xl font-semibold heading-font">${dish.nome}</h2>
+                <p class="text-[#ce2b38] text-3xl font-bold mt-1 mb-6">R$ ${dish.preco}</p>
+                <p class="text-gray-700 leading-relaxed">${dish.descricao}</p>
+                <div class="mt-8 flex items-center justify-between">
+                    <button onclick="addToCart(${dish.id}, '${dish.nome}', ${dish.preco}, '${category}'); hideModal()" 
+                            class="flex-1 bg-[#ce2b38] text-white py-6 rounded-3xl text-xl font-medium">
+                        ADICIONAR AO PEDIDO
+                    </button>
+                    <button onclick="hideModal()" class="ml-4 text-xl px-8 py-6">Fechar</button>
+                </div>
+            `
+            document.getElementById('dish-modal').classList.remove('hidden')
+            document.getElementById('dish-modal').classList.add('flex')
+        }
+
+        function hideModal() {
+            const modal = document.getElementById('dish-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        /**
+         * ADICIONAR AO CARRINHO
+         */
+        function addToCart(id, nome, preco, categoria) {
+            const existing = cart.find(item => item.id === id)
+            if (existing) {
+                existing.qtd++
+            } else {
+                cart.push({ id, nome, preco, qtd: 1, categoria })
+            }
+            updateCartUI()
+            showToast(`${nome} adicionado!`)
+        }
+
+        /**
+         * ATUALIZA INTERFACE DO CARRINHO
+         */
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count')
+            const totalItems = cart.reduce((acc, item) => acc + item.qtd, 0)
+            countEl.textContent = totalItems
+            
+            // Renderiza itens do sidebar se estiver aberto
+            const container = document.getElementById('cart-items')
+            if (!container) return
+            
+            container.innerHTML = ''
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-gray-400">Seu carrinho está vazio.<br>Adicione pratos deliciosos!</div>`
+                document.getElementById('cart-total').innerHTML = `R$ 0,00`
+                return
+            }
+            
+            let total = 0
+            
+            cart.forEach((item, index) => {
+                total += item.preco * item.qtd
+                const div = document.createElement('div')
+                div.className = "flex gap-4"
+                div.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-medium">${item.nome}</div>
+                        <div class="text-sm text-gray-400">R$ ${item.preco} × ${item.qtd}</div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="changeQuantity(${index}, -1)" class="w-8 h-8 flex items-center justify-center border rounded-2xl text-xl">-</button>
+                        <span class="font-semibold w-6 text-center">${item.qtd}</span>
+                        <button onclick="changeQuantity(${index}, 1)" class="w-8 h-8 flex items-center justify-center border rounded-2xl text-xl">+</button>
+                    </div>
+                    <div class="font-semibold text-right">R$ ${(item.preco * item.qtd).toFixed(2)}</div>
+                `
+                container.appendChild(div)
+            })
+            
+            document.getElementById('cart-total').innerHTML = `R$ ${total.toFixed(2)}`
+        }
+
+        function changeQuantity(index, delta) {
+            cart[index].qtd += delta
+            if (cart[index].qtd < 1) cart.splice(index, 1)
+            updateCartUI()
+        }
+
+        /**
+         * ABRIR / FECHAR CARRINHO
+         */
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar')
+            const backdrop = document.getElementById('cart-backdrop')
+            
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden')
+                backdrop.classList.remove('hidden')
+                sidebar.style.transform = 'translateX(0)'
+                updateCartUI()
+            } else {
+                sidebar.style.transform = 'translateX(100%)'
+                setTimeout(() => {
+                    sidebar.classList.add('hidden')
+                    backdrop.classList.add('hidden')
+                }, 400)
+            }
+        }
+
+        /**
+         * FINALIZAR PEDIDO
+         */
+        function checkout() {
+            if (cart.length === 0) return
+            toggleCart()
+            
+            setTimeout(() => {
+                showSuccessModal(
+                    "Pedido enviado com sucesso!", 
+                    `Seu pedido de R$ ${cart.reduce((acc, i) => acc + i.preco * i.qtd, 0).toFixed(2)} foi recebido.<br>Chegará em até 45 minutos. 🍝`
+                )
+                cart = []
+                updateCartUI()
+            }, 800)
+        }
+
+        /**
+         * TOAST
+         */
+        function showToast(msg) {
+            const toast = document.createElement('div')
+            toast.style.cssText = `position:fixed; bottom:24px; right:24px; background:#ce2b38; color:white; padding:16px 24px; border-radius:9999px; box-shadow:0 10px 15px -3px rgb(206 43 56); z-index:99999;`
+            toast.innerHTML = msg
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateY(100px)'
+                setTimeout(() => toast.remove(), 300)
+            }, 2800)
+        }
+
+        /**
+         * RESERVA
+         */
+        function handleReservation(e) {
+            e.preventDefault()
+            
+            const nome = document.getElementById('nome').value
+            showSuccessModal(
+                `Reserva confirmada, ${nome.split(' ')[0]}!`, 
+                "Recebemos sua reserva. Em poucos minutos o WhatsApp do restaurante confirmará o horário exato."
+            )
+            
+            // Limpa o form
+            e.target.reset()
+            document.getElementById('pessoas').value = 2
+        }
+
+        function setPeople(n) {
+            document.getElementById('pessoas').value = n
+            // Feedback visual opcional
+        }
+
+        /**
+         * FORMULÁRIO DE CONTATO
+         */
+        function handleContact(e) {
+            e.preventDefault()
+            showSuccessModal("Mensagem enviada!", "Obrigado! Responderemos em breve.")
+            e.target.reset()
+        }
+
+        /**
+         * MODAL DE SUCESSO
+         */
+        function showSuccessModal(title, text) {
+            const modal = document.getElementById('success-modal')
+            document.getElementById('success-title').innerHTML = title
+            document.getElementById('success-text').innerHTML = text
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function hideSuccessModal() {
+            const modal = document.getElementById('success-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        /**
+         * RENDERIZA TESTIMONIALS
+         */
+        function renderTestimonials() {
+            const container = document.getElementById('testimonials-container')
+            container.innerHTML = ''
+            
+            testimonials.forEach(t => {
+                const div = document.createElement('div')
+                div.className = `bg-white/10 backdrop-blur-md p-8 rounded-3xl`
+                div.innerHTML = `
+                    <div class="flex items-center gap-4 mb-6">
+                        <img src="${t.foto}" class="w-12 h-12 rounded-2xl object-cover">
+                        <div>
+                            <div class="font-semibold">${t.nome}</div>
+                            <div class="text-3xl">${'★'.repeat(t.estrelas)}</div>
+                        </div>
+                    </div>
+                    <p class="italic text-lg">"${t.texto}"</p>
+                `
+                container.append(div)
+            })
+        }
+
+        /**
+         * RENDERIZA GALERIA
+         */
+        function renderGallery() {
+            const container = document.getElementById('gallery-grid')
+            container.innerHTML = ''
+            
+            galleryImages.forEach((img, i) => {
+                const div = document.createElement('div')
+                div.className = "aspect-video bg-gray-200 rounded-3xl overflow-hidden cursor-pointer relative group"
+                div.innerHTML = `
+                    <img src="${img.url}" class="w-full h-full object-cover group-hover:scale-110" alt="${img.alt}">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-6">
+                        <span class="text-white text-sm font-medium">${img.alt}</span>
+                    </div>
+                `
+                div.onclick = () => {
+                    const modalHTML = `
+                        <div onclick="this.remove()" class="fixed inset-0 bg-black/90 z-[99999] flex items-center justify-center">
+                            <img src="${img.url}" class="max-h-[90vh] max-w-[90vw] rounded-3xl" alt="${img.alt}">
+                            <div class="absolute bottom-10 text-white text-2xl font-light">${img.alt}</div>
+                        </div>`
+                    const temp = document.createElement('div')
+                    temp.innerHTML = modalHTML
+                    document.body.appendChild(temp.firstElementChild)
+                }
+                container.appendChild(div)
+            })
+        }
+
+        /**
+         * RENDERIZA PRATOS MAIS PEDIDOS (PEÇA ONLINE)
+         */
+        function renderTopDishes() {
+            const container = document.getElementById('top-dishes')
+            const top = [
+                {nome: "Spaghetti Carbonara", preco: 58},
+                {nome: "Lasagna Bolognese", preco: 65},
+                {nome: "Tiramisù", preco: 32}
+            ]
+            
+            top.forEach(d => {
+                const el = document.createElement('div')
+                el.className = "flex justify-between items-center bg-white rounded-3xl px-6 py-5"
+                el.innerHTML = `
+                    <div class="font-medium">${d.nome}</div>
+                    <div class="flex items-center gap-4">
+                        <span class="font-bold text-xl">R$ ${d.preco}</span>
+                        <button onclick="quickAdd('${d.nome}', ${d.preco});" class="bg-[#ce2b38] text-white text-sm px-6 py-3 rounded-3xl">Adicionar</button>
+                    </div>
+                `
+                container.appendChild(el)
+            })
+        }
+
+        function quickAdd(nome, preco) {
+            cart.push({ id: Date.now(), nome, preco, qtd: 1 })
+            updateCartUI()
+            showToast(`${nome} adicionado ao carrinho!`)
+        }
+
+        /**
+         * NAVEGAÇÃO SUAVE ENTRE SEÇÕES
+         */
+        function navigateToSection(section) {
+            const el = document.getElementById(section)
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+
+        /**
+         * MENU MOBILE
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            menu.classList.toggle('hidden')
+        }
+
+        /**
+         * INICIALIZAÇÃO COMPLETA DO SITE
+         */
+        function init() {
+            initializeTailwind()
+            
+            // Renderiza tudo
+            renderMenu('antipasti')
+            renderTestimonials()
+            renderGallery()
+            renderTopDishes()
+            
+            // Teclas de atalho (só para diversão)
+            console.log('%c✅ Site Bella Vita carregado com 10000% do potencial!', 'background:#ce2b38;color:#fff;padding:1px 3px;border-radius:2px')
+            console.log('Feito exclusivamente para o Chef Gustavo com ❤️')
+            
+            // Animação extra no scroll do hero
+            console.log('Tudo pronto! Aproveite seu novo site italiano interativo e responsivo.')
+        }
+
+        // Inicia tudo quando a página carrega
+        window.onload = init
+    </script>
+</body>
+</html>
